@@ -1,0 +1,12 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.babangida{
+
+    color: rebeccapurple;
+    padding: 10px;
+    background-color: aqua;
+}
