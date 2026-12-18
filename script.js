@@ -5,6 +5,7 @@ const date = document.querySelector("#date");
 const form = document.querySelector(".form");
 const expenses = [];
 const expenseList = document.querySelector("#expenseList");
+const errorMessage = document.querySelector("#errorMessage");
 
 
 
@@ -68,6 +69,40 @@ function addExpense(expense) {
 form.addEventListener("submit", function (event) {
 
     event.preventDefault();
+    const amountValue = Number(amount.value);
+
+    if (
+
+        description.value.trim() === "" ||
+        amount.value.trim() === "" ||
+        category.value === "" ||
+        date.value === ""
+
+
+    ) {
+
+        errorMessage.textContent = "Lütfen Tüm Alanları doldurun."
+        return;
+
+    }
+
+    if (!Number.isFinite(amountValue)) {
+
+        errorMessage.textContent = "Lütfen geçerli bir sayı giriniz.";
+        return;
+    }
+
+
+
+    if (amountValue <= 0) {
+
+        errorMessage.textContent = "Lütfen Daha Yüksek Tutar Giriniz.";
+        return;
+    }
+    errorMessage.textContent = "";
+
+
+
 
     const expense = {
         id: Date.now(),
@@ -76,18 +111,9 @@ form.addEventListener("submit", function (event) {
         category: category.value,
         date: date.value
     };
-    // expenses.push(expense);
-    // expenseList.innerHTML = "";
-
-
-    // expenses.forEach(function (expense) {
-    //     const li = document.createElement("li");
-    //     li.textContent = expense.description + "-" + expense.amount + "TL"
-    //     expenseList.appendChild(li);
-
-    // });
 
     addExpense(expense);
+    form.reset();
 
 });
 
