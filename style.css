@@ -1,12 +1,19 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-.babangida{
+.form {
 
     color: rebeccapurple;
+    border-radius: 15px;
     padding: 10px;
-    background-color: aqua;
+    gap: 15px;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    justify-content: center;
+    align-items: center;
+   
 }
