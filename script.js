@@ -39,7 +39,7 @@ function calculateTotal() {
 
 
     }, 0);
-    totalAmount.textContent = total + "TL";
+    totalAmount.textContent = total + "  TRY";
 };
 
 
