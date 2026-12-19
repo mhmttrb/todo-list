@@ -10,6 +10,26 @@ const totalAmount = document.querySelector("#totalAmount");
 
 
 
+function saveExpenses() {
+
+    localStorage.setItem("expenses", JSON.stringify(expenses))
+
+
+};
+
+function loadExpenses() {
+
+    const savedExpenses = localStorage.getItem("expenses");
+
+    if (savedExpenses !== null) {
+
+        expenses.push(...JSON.parse(savedExpenses));
+
+
+    }
+
+};
+
 function calculateTotal() {
 
     const total = expenses.reduce(function (accumulator, currentValue) {
@@ -57,7 +77,7 @@ function renderExpenses() {
                 });
                 expenses.length = 0;
                 expenses.push(...updatedExpenses);
-
+                saveExpenses();
                 renderExpenses();
 
 
@@ -76,6 +96,8 @@ function renderExpenses() {
 function addExpense(expense) {
 
     expenses.push(expense);
+
+    saveExpenses();
 
     renderExpenses();
 }
@@ -133,6 +155,10 @@ form.addEventListener("submit", function (event) {
     form.reset();
 
 });
+
+
+loadExpenses();
+renderExpenses();
 
 
 
