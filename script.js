@@ -6,6 +6,22 @@ const form = document.querySelector(".form");
 const expenses = [];
 const expenseList = document.querySelector("#expenseList");
 const errorMessage = document.querySelector("#errorMessage");
+const totalAmount = document.querySelector("#totalAmount");
+
+
+
+function calculateTotal() {
+
+    const total = expenses.reduce(function (accumulator, currentValue) {
+
+        return accumulator + Number(currentValue.amount);
+
+
+
+    }, 0);
+    totalAmount.textContent = total + "TL";
+};
+
 
 
 
@@ -47,11 +63,12 @@ function renderExpenses() {
 
             })
             expenseList.appendChild(li);
+
         })
 
     }
 
-
+    calculateTotal();
 
 };
 
