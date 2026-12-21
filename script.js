@@ -7,7 +7,70 @@ const expenses = [];
 const expenseList = document.querySelector("#expenseList");
 const errorMessage = document.querySelector("#errorMessage");
 const totalAmount = document.querySelector("#totalAmount");
+const categoryTotals = document.querySelector("#categoryTotals");
+const categoryFilter = document.querySelector("#categoryFilter");
 
+
+
+function filterExpenses() {
+
+    const selectedCategory = categoryFilter.value;
+
+    let filteredExpenses;
+
+    if (selectedCategory === "all") {
+
+        filteredExpenses = expenses;
+
+    } else {
+
+        filteredExpenses = expenses.filter(function (expense) {
+            return expense.category === selectedCategory;
+        });
+
+    }
+
+    return filteredExpenses;
+
+}
+
+function calculateCategoryTotals() {
+
+    const totals = {};
+
+    expenses.forEach(function (expense) {
+
+        if (!totals[expense.category]) {
+            totals[expense.category] = 0;
+        }
+
+        totals[expense.category] += Number(expense.amount);
+
+    });
+
+    categoryTotals.innerHTML = "";
+
+    for (let category in totals) {
+
+        let categoryName;
+
+        if (category === "food") {
+            categoryName = "Gıda";
+        } else if (category === "entertainment") {
+            categoryName = "Eğlence";
+        } else if (category === "health") {
+            categoryName = "Sağlık";
+        }
+
+        const li = document.createElement("li");
+
+        li.textContent = categoryName + ": " + totals[category] + " TRY";
+
+        categoryTotals.appendChild(li);
+
+    }
+
+}
 
 
 function saveExpenses() {
@@ -45,52 +108,77 @@ function calculateTotal() {
 
 
 
+
+
+
 function renderExpenses() {
+
     expenseList.innerHTML = "";
 
-    if (expenses.length === 0) {
+    const filteredExpenses = filterExpenses();
+
+    if (filteredExpenses.length === 0) {
 
         const li = document.createElement("li");
-        li.textContent = "HARCAAMA YOK";
+        li.textContent = "Bu kategoride harcama bulunamadı.";
+
+
         expenseList.appendChild(li);
 
-    }
+    } else {
 
-    else {
-
-        expenses.forEach(function (expense) {
+        filteredExpenses.forEach(function (expense) {
 
             const li = document.createElement("li");
-            li.textContent = expense.description + "-" + expense.amount + "TL";
+
+            let categoryName;
+
+            if (expense.category === "food") {
+                categoryName = "Gıda";
+            } else if (expense.category === "entertainment") {
+                categoryName = "Eğlence";
+            } else if (expense.category === "health") {
+                categoryName = "Sağlık";
+            }
 
 
+            // li.textContent = expense.category.toUpperCase() + " - "
+            //     + expense.description.toUpperCase() + " - "
+            //     + expense.amount + " TL";
+
+            li.textContent = categoryName + " - "
+                + expense.description.toUpperCase() + " - "
+                + expense.amount + " TL";
 
             const deleteButton = document.createElement("button");
             deleteButton.textContent = "Sil";
+
             li.appendChild(deleteButton);
 
             deleteButton.addEventListener("click", function () {
 
                 const updatedExpenses = expenses.filter(function (item) {
                     return item.id !== expense.id;
-
                 });
+
                 expenses.length = 0;
                 expenses.push(...updatedExpenses);
+
                 saveExpenses();
                 renderExpenses();
 
+            });
 
-            })
             expenseList.appendChild(li);
 
-        })
+        });
 
     }
 
     calculateTotal();
+    calculateCategoryTotals();
 
-};
+}
 
 
 function addExpense(expense) {
@@ -154,6 +242,10 @@ form.addEventListener("submit", function (event) {
     addExpense(expense);
     form.reset();
 
+});
+
+categoryFilter.addEventListener("change", function () {
+    renderExpenses();
 });
 
 

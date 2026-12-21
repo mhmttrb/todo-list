@@ -12,57 +12,62 @@
 <body>
 
     <main class="container">
-    <form class="form">
+        <form class="form">
 
-        <label for="description">Açıklama</label>
-        <input type="text" id="description" placeholder="Açıklama Giriniz">
+            <label for="description">Açıklama</label>
+            <input type="text" id="description" placeholder="Açıklama Giriniz">
 
-        <label for="amount">Tutar</label>
-        <input type="number" id="amount" placeholder="Tutar Giriniz">
-
-
-        <label for="category">Kategori</label>
-        <select id="category">
-
-            <option value="">Kategori Seç</option>
-            <option value="food">Gıda</option>
-            <option value="entertainment">Eğlence</option>
-            <option value="health">Sağlık</option>
+            <label for="amount">Tutar</label>
+            <input type="number" id="amount" placeholder="Tutar Giriniz">
 
 
-        </select>
+            <label for="category">Kategori</label>
+            <select id="category">
+                <option value="">Kategori Seç</option>
+                <option value="food">Gıda</option>
+                <option value="entertainment">Eğlence</option>
+                <option value="health">Sağlık</option>
 
-        <label for="date">Tarih</label>
-        <input type="date" id="date">
 
-        <button type="submit">Harcama Ekle</button>
-        <p id="errorMessage"></p>
+            </select>
 
-    </form>
+            <label for="date">Tarih</label>
+            <input type="date" id="date" min="2000-01-01" max="2030-12-31">
 
-    <div class="expenses">
-        <h2>Harcamalarım</h2>
-        <ul id="expenseList"></ul>
-    </div>
+            <button type="submit">Harcama Ekle</button>
+            <p id="errorMessage"></p>
 
-    <!-- <label for="categoryFilter">Kategoriye Göre Filtrele</label>
+        </form>
 
-    <select id="categoryFilter">
-        <option value="all">Tüm Kategoriler</option>
-        <option value="food">Gıda</option>
-        <option value="entertainment">Eğlence</option>
-        <option value="health">Sağlık</option>
-    </select> -->
+        <div class="expenses">
 
-    <!-- <div class="category-totals">
-        <h2>Kategori Bazında Toplamlar</h2>
-        <ul id="categoryTotals"></ul>
-    </div> -->
+            <!-- <label for="categoryFilter">Kategoriye Göre Filtrele</label> -->
 
-    <div class="total">
-        <h2>Genel Toplam</h2>
-        <p id="totalAmount">0 TRY</p>
-    </div>
+            <select id="categoryFilter">
+                <option value="all">Tüm Kategoriler</option>
+                <option value="food">Gıda</option>
+                <option value="entertainment">Eğlence</option>
+                <option value="health">Sağlık</option>
+            </select>
+
+            <h2>Harcamalarım</h2>
+            <ul id="expenseList"></ul>
+
+
+
+        </div>
+
+
+
+        <div class="category-totals">
+            <h2>Kategori Bazında Toplamlar</h2>
+            <ul id="categoryTotals"></ul>
+        </div>
+
+        <div class="total">
+            <h2>Genel Toplam</h2>
+            <p id="totalAmount">0 TRY</p>
+        </div>
 
     </main>
     <script src="script.js"></script>

@@ -41,6 +41,7 @@
 
 
 
+
 }
 
 .form input,
@@ -51,7 +52,7 @@
     border-radius: 10px;
     background-color: #F0E9FF;
     border: 1px solid #BCA7F5;
-    color: #29243A;
+    color: #9990AA;
     font-size: 15px;
     outline: none;
     text-align: center;
@@ -76,6 +77,8 @@
     color: #FFFFFF;
     font-weight: bold;
     border: none;
+    cursor: pointer;
+    padding: 15px;
 }
 
 .form button:hover {
@@ -91,34 +94,37 @@
     border-radius: 15px;
     width: 100%;
     max-width: 700px;
-    padding: 10px;
+    height: auto;
+    padding: 25px;
     display: flex;
     flex-direction: column;
-    width: auto;
-    justify-content: center;
     align-items: center;
     background-color: #D8C8FF;
-    margin: 50px auto;
+    margin: 20px auto 50px auto;
 }
 
 .expenses h2 {
     font-family: Arial, Helvetica, sans-serif;
     color: #382568;
-    display: flex;
-    width: 100%;
-    padding: 50px;
+    box-sizing: border-box;
+    padding-top: 10px;
+    margin-left: 25px;
+    margin-bottom: 20px;
+    align-self: flex-start;
+    
 }
 
 .expenses ul {
 
     font-family: Arial, Helvetica, sans-serif;
     color: #C0C0C0;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     max-height: 350px;
     overflow-y: auto;
-
     width: 100%;
-    padding: 15px;
+    padding: 10px;
     border: 2px solid #E3D8FF;
     border-radius: 12px;
     scrollbar-gutter: stable;
@@ -132,6 +138,7 @@
 .expenses ul::-webkit-scrollbar-track {
     background: #374151;
     border-radius: 10px;
+    
 }
 
 
@@ -148,8 +155,8 @@
     border-radius: 10px;
     width: 100%;
     padding: 15px;
-    margin-bottom: 15px;
-    color: #453477;
+    /* color: #9990AA; */
+    box-sizing: border-box;
 }
 
 .expenses button {
@@ -176,10 +183,9 @@
     border-radius: 15px;
     width: 100%;
     max-width: 700px;
-    padding: 10px;
+    padding: 25px;
     display: flex;
     flex-direction: column;
-    width: auto;
     justify-content: center;
     align-items: center;
     background-color: #D8C8FF;
@@ -214,7 +220,14 @@
     border: 1px solid #D0C0F5;
     border-radius: 10px;
     padding: 12px;
+    width: 100%;
+    max-width: 300px;
+    align-self: flex-end;
+    
+    
 }
+
+
 
 .category-totals {
     background-color: #FFFFFF;
@@ -229,4 +242,38 @@
 
 .category-totals ul {
     color: #453477;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+}
+
+
+.category-totals {
+
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #D8C8FF;
+    margin: 0px auto;
+
+}
+
+.category-totals li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px;
+    background-color: #F0E9FF;
+    border-radius: 10px;
+    color: #453477;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
 }
